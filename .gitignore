@@ -1,0 +1,17 @@
+# Виртуальные окружения
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+
+# ОС
+.DS_Store
+Thumbs.db
+
+# Временное
+delete/

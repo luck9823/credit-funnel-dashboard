@@ -1,0 +1,5 @@
+channel,total_applications,success_count,rejected_count,success_rate_pct,rejection_rate_pct,total_requested_amount
+mobile_app,3923,2037.0,1118.0,51.92,28.5,1074309442.4700003
+website,2548,1285.0,757.0,50.43,29.71,690248600.6999996
+branch,2022,993.0,664.0,49.11,32.84,543662668.3500001
+partner_api_X,1507,462.0,910.0,30.66,60.38,417773217.04000014

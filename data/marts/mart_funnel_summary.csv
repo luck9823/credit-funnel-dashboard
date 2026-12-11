@@ -1,0 +1,7 @@
+funnel_step,status,applications_count,share_of_total_pct
+approved,success,2357,23.57
+disbursed,success,2302,23.02
+scored,auto_reject,2106,21.06
+applied,drop_off,1774,17.74
+manual_review,manual_reject,1343,13.43
+scored,success,118,1.18
