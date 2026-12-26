@@ -1,0 +1,7 @@
+version: 2
+sources:
+  - name: raw
+    tables:
+      - name: credit_funnel_raw
+        config:
+          external_location: "read_csv_auto('../data/raw/credit_funnel_raw.csv')"
