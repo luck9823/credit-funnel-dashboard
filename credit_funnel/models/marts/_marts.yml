@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: mart_channel_performance
+    columns:
+      - name: channel
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['mobile_app', 'website', 'branch', 'partner_api_X']
+  - name: mart_funnel_summary
+    columns:
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['success', 'auto_reject', 'drop_off', 'manual_reject']
+  - name: mart_daily_rejections
+    columns:
+      - name: event_date
+        data_tests: [not_null]
+      - name: channel
+        data_tests: [not_null]
