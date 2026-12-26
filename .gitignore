@@ -15,3 +15,11 @@ Thumbs.db
 
 # Временное
 delete/
+
+# dbt
+credit_funnel/target/
+credit_funnel/logs/
+credit_funnel/dbt_packages/
+credit_funnel/.user.yml
+*.duckdb
+*.duckdb.wal

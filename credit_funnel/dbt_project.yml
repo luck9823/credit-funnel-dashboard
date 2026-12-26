@@ -1,0 +1,12 @@
+name: credit_funnel
+version: "1.0.0"
+profile: credit_funnel
+
+models:
+  credit_funnel:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

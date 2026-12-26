@@ -101,3 +101,19 @@ Then open `dashboard/credit_funnel_dashboard.pbix` in Power BI Desktop. The data
 
 Fayzulla Saurov — QA engineer moving into data analytics. Banking background (TBC Bank, OTP Group).
 GitHub: [luck9823](https://github.com/luck9823)
+
+## dbt version (branch `dbt`)
+
+The SQL marts are rebuilt as a dbt project on DuckDB in `credit_funnel/`:
+
+- **Layers:** source `raw.credit_funnel_raw` (CSV) → `stg_applications` (types) → `int_applications_flagged` (success / reject flags) → 3 marts.
+- **Tests:** 7 data tests on the marts (`unique`, `not_null`, `accepted_values`).
+- **Docs:** model and column descriptions, lineage graph via `dbt docs`.
+- **Power BI:** the macro `export_marts` writes the marts to `data/marts/*.csv`, the same files the dashboard reads.
+
+Run it:
+
+    cd credit_funnel
+    pip install dbt-core dbt-duckdb
+    dbt build --profiles-dir .
+    dbt run-operation export_marts --profiles-dir .

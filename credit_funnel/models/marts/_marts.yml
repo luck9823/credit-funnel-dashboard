@@ -1,0 +1,42 @@
+version: 2
+models:
+  - name: mart_channel_performance
+    description: "Эффективность каналов: сколько заявок, успехов и отказов в каждом канале. Отвечает на вопрос, какой канал приносит убытки."
+    columns:
+      - name: channel
+        description: "Канал подачи заявки"
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['mobile_app', 'website', 'branch', 'partner_api_X']
+      - name: success_rate_pct
+        description: "Доля успешных заявок от всех заявок канала, %"
+      - name: rejection_rate_pct
+        description: "Доля авто- и ручных отказов от всех заявок канала, %"
+  - name: mart_funnel_summary
+    description: "Общая воронка: доля каждой пары шаг + статус от всех заявок. Показывает, где максимальный отток."
+    columns:
+      - name: funnel_step
+        description: "Шаг воронки, на котором заявка остановилась"
+      - name: status
+        description: "Итоговый статус заявки"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['success', 'auto_reject', 'drop_off', 'manual_reject']
+      - name: share_of_total_pct
+        description: "Доля от всех заявок, %"
+  - name: mart_daily_rejections
+    description: "Автоотказы по дням и каналам. Знаменатель: все заявки канала за день. Показывает, когда началась аномалия partner_api_X (с 2023-10-15)."
+    columns:
+      - name: event_date
+        description: "Дата заявки"
+        data_tests: [not_null]
+      - name: channel
+        description: "Канал подачи заявки"
+        data_tests: [not_null]
+      - name: auto_reject_rate_pct
+        description: "Доля автоотказов от всех заявок канала за день, %"

@@ -1,0 +1,7 @@
+credit_funnel:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: credit_funnel.duckdb
+      threads: 4
